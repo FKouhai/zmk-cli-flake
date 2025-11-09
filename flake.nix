@@ -54,7 +54,14 @@
               nativeBuildInputs = [
                 setuptools
                 setuptools-scm
+                pkgs.installShellFiles
               ];
+              postInstall = ''
+                installShellCompletion --cmd zmk \
+                  --bash <($out/bin/zmk --show-completion) \
+                  --zsh <($out/bin/zmk --show-completion)\
+                  --fish <($out/bin/zmk --show-completion)
+              '';
             };
 
         in
